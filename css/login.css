@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Login Component (Scoped Styles)
+   ========================================================================== */
+
+/* Mobile First Base Styles (0px to 767px) */
+.container__login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #f8f9fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    box-sizing: border-box;
+}
+
+/* Ensure box-sizing applies to all children within our container */
+.container__login *, 
+.container__login *::before, 
+.container__login *::after {
+    box-sizing: border-box;
+}
+
+.container__login-bg {
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 24px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(177, 28, 184, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.form__login-title {
+    margin: 0 0 24px 0;
+    color: #2d3748;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.form__login {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form__login-box1,
+.form__login-box2 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form__login-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.form__login-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px; /* Prevents iOS auto-zoom on focus */
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    color: #1a202c;
+    transition: all 0.2s ease-in-out;
+    outline: none;
+}
+
+.form__login-input::placeholder {
+    color: #a0aec0;
+}
+
+/* Focus state utilizing your requested brand color #b11cb8 */
+.form__login-input:focus {
+    background-color: #ffffff;
+    border-color: #b11cb8;
+    box-shadow: 0 0 0 3px rgba(177, 28, 184, 0.15);
+}
+
+.form__login-text {
+    font-size: 12px;
+    color: #718096;
+    line-height: 1.4;
+}
+
+/* Error PHP Outputs */
+.form__login-error {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #e53e3e;
+    background-color: #fff5f5;
+    border-left: 4px solid #e53e3e;
+    border-radius: 4px;
+}
+
+/* Submit Button */
+.form__login-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--bg-button);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px rgba(177, 28, 184, 0.25);
+    -webkit-appearance: none; /* Fix iOS rendering */
+}
+
+.form__login-btn:hover {
+    background-color: var(--bg-button-hover);
+}
+
+.form__login-btn:active {
+    transform: scale(0.98);
+}
+
+/* Bottom Text Link */
+.form__login-not_account {
+    margin: 8px 0 0 0;
+    font-size: 14px;
+    color: #718096;
+    text-align: center;
+}
+
+.form__login-not_account a {
+    color: #b11cb8;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.form__login-not_account a:hover {
+    text-decoration: underline;
+    color: #94139a;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet and Desktop)
+   ========================================================================== */
+
+/* Tablet Viewports */
+@media (min-width: 768px) {
+    .container__login-bg {
+        max-width: 440px;
+        padding: 40px 36px;
+    }
+}
+
+/* Desktop Viewports */
+@media (min-width: 1024px) {
+    .container__login-bg {
+        max-width: 460px;
+        padding: 44px 40px;
+        box-shadow: 0 20px 40px rgba(177, 28, 184, 0.06), 0 4px 16px rgba(0, 0, 0, 0.02);
+    }
+}

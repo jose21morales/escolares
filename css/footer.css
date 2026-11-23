@@ -1,0 +1,116 @@
+/* ==========================================================================
+   ALTERNATIVE STYLE: Neo-Brutalist & Border Scoped (Strictly Footer Only)
+   ========================================================================== */
+
+footer {
+  /* Using localized custom properties to avoid global pollution */
+  --ft-bg: #171717;          /* Sleek off-black */
+  --ft-text-hdr: #ffffff;    /* Stark white */
+  --ft-text-body: #a3a3a3;   /* Light gray */
+  --ft-accent: #a855f7;      /* Vibrant Electric Purple */
+  --ft-gap: 2rem;
+
+  box-sizing: border-box;
+  background-color: var(--ft-bg);
+  color: var(--ft-text-body);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 3rem 1.5rem;
+  
+  /* Mobile Layout */
+  display: flex;
+  flex-direction: column;
+  gap: var(--ft-gap);
+  border-top: 4px solid var(--ft-accent); /* Distinctive top accent line */
+}
+
+/* Scoped Reset for safety inside footer container */
+footer *, footer *::before, footer *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Contact Block & Social Block Scoping */
+footer .contact-info, 
+footer .social-media {
+  display: flex;
+  flex-direction: column;
+}
+
+footer h3 {
+  color: var(--ft-text-hdr);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  position: relative;
+  display: inline-block;
+}
+
+footer p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ft-text-body);
+  margin-bottom: 0.5rem;
+}
+
+/* Social List Reset & Styling */
+footer .social-media ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+footer .social-media li {
+  margin: 0;
+  padding: 0;
+}
+
+footer .social-media a {
+  color: var(--ft-text-body);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  display: inline-block;
+  transition: color 0.2s ease-in-out;
+}
+
+/* Modern Hover: Underline slide-in effect */
+footer .social-media a:hover {
+  color: var(--ft-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Strictly Scoped)
+   ========================================================================== */
+
+/* Tablet View (640px and up) */
+@media (min-width: 640px) {
+  footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Split screen evenly */
+    gap: 3rem;
+    padding: 4rem;
+  }
+}
+
+/* Desktop View (1024px and up) */
+@media (min-width: 1024px) {
+  footer {
+    grid-template-columns: 1.5fr 1fr;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 5rem 6rem;
+  }
+  
+  /* Spread social links into a grid on wide screens */
+  footer .social-media ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}

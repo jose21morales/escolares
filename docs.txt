@@ -1,0 +1,8 @@
+Styles
++ Cart -> Problem to show ($total)
++ navbar -> change title (ESCOLARES | Home,Login,LogupCart)
++ nav active (inicio, login, carrito)
++ Cart -> image mobile
+
+Functions
+- Manage of user data

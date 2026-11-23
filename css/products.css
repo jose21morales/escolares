@@ -1,0 +1,178 @@
+
+/* ==========================================================================
+   1. MOBILE DEFAULT (Base Styles) | PRODUCTS
+   ========================================================================== */
+
+/* Contenedores y Títulos */
+.container__products {
+    padding: 50px 15px;
+}
+
+.content-products-title,
+.container__products-title {
+    font-size: 1.5rem;
+    color: #1f2937;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.container__products-txt {
+    font-size: 0.95rem;
+    color: #6b7280;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Grid de Productos (1 columna en móviles) */
+.content__products {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+/* Tarjeta de Producto (Card) */
+.content__products-card {
+    background-color: #f7d1ff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 15px -4px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Imagen del producto */
+.content__products-card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Cuerpo de la tarjeta */
+.content__products-card-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.content__products-card-body a {
+    text-decoration: none;
+    color: #1f2937;
+}
+
+.content__products-card-title {
+    font-size: 1rem;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+    color:#525252;
+}
+
+/* Precio */
+.content__products-card-txt {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #8e0c94;
+    margin: 0 0 15px 0;
+}
+
+/* Formulario y Botón */
+form.content__products-card-body {
+    padding: 0;
+    margin-top: auto; 
+}
+
+.content__products-card-btn {
+    width: 100%;
+    background-color: var(--bg-button);
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* ==========================================================================
+   2. TABLET VIEWPORT (Min-width: 640px)
+   ========================================================================== */
+@media (min-width: 640px) {
+    .container__products {
+        padding: 100px 20px;
+    }
+
+    /* Pasa a 2 columnas en Tablets */
+    .content__products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .content-products-title,
+    .container__products-title {
+        font-size: 1.75rem;
+    }
+
+    .content__products-card-img {
+        height: 240px;
+    }
+}
+
+/* ==========================================================================
+   3. DESKTOP VIEWPORT (Min-width: 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+    .container__products {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 120px 20px;
+    }
+
+    /* Pasa a 3 o 4 columnas dependiendo de la pantalla del computador */
+    .content__products {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 30px;
+    }
+
+    .content-products-title,
+    .container__products-title {
+        font-size: 2rem;
+    }
+
+    /* Efectos Hover exclusivos para Desktop */
+    .content__products-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .content__products-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 22px -4px rgba(0, 0, 0, 0.7);
+    }
+
+    .content__products-card-img {
+        height: 250px;
+        transition: opacity 0.3s ease;
+    }
+
+    .content__products-card-img:hover {
+        opacity: 0.9;
+    }
+
+    .content__products-card-title {
+        font-size: 1.1rem;
+    }
+
+    .content__products-card-title:hover {
+        color: #b11cb8;
+    }
+
+    .content__products-card-btn:hover {
+        background-color: var(--bg-button-hover);
+    }
+
+    .content__products-card-btn:active {
+        transform: scale(0.98);
+    }
+}

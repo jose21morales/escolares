@@ -1,0 +1,422 @@
+/* ==========================================================
+   RESET
+========================================================== */
+:root {
+  /* Colors */
+  --bg-button: #b11cb8;
+  --bg-button-hover: #97169e;
+  --color-title: #890790;
+  --accent: #38bdf8;           /* Modern sky blue for links and highlights */
+  --border-light: #334155;     /* Subtle divider line color */
+  
+  /* Typography */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  
+  /* Animations */
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    padding-top: 70px; /* Adjust this value (e.g., 70px to 90px) depending on your navbar's height */
+    margin: 0;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* ==========================================================
+   NAVBAR (Mobile First Base Styles)
+========================================================== */
+
+.navbar{
+    width: 100%;
+    background: #222;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+    padding: 0;
+    position: fixed; /* Makes the navbar stick to the top */
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Ensures it stays on top of all page content */
+}
+.navbar_container{
+    max-width:1200px;
+    margin:auto;
+    padding:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+/* ==========================================================
+   LOGO
+========================================================== */
+
+.navbar_container-logo{
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+}
+
+.navbar_container-logo-img{
+    width:80px;
+    height:auto;
+}
+
+/* ==========================================================
+   HAMBURGER BUTTON
+========================================================== */
+
+.navbar_container-toggler{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-left:auto;
+    width:45px;
+    height:45px;
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    position:relative;
+}
+
+.navbar_container-toggler-icon{
+    position:relative;
+    display:block;
+    width:28px;
+    height:3px;
+    background:#fff;
+    margin:auto;
+    transition:.3s;
+}
+
+.navbar_container-toggler-icon::before,
+.navbar_container-toggler-icon::after{
+    content:"";
+    position:absolute;
+    left:0;
+    width:100%;
+    height:3px;
+    background:#fff;
+    transition:.3s;
+}
+
+.navbar_container-toggler-icon::before{
+    top:-8px;
+}
+
+.navbar_container-toggler-icon::after{
+    top:8px;
+}
+
+/* X animation */
+
+.navbar_container-toggler.active .navbar_container-toggler-icon{
+    background:transparent;
+}
+
+.navbar_container-toggler.active .navbar_container-toggler-icon::before{
+    top:0;
+    transform:rotate(45deg);
+}
+
+.navbar_container-toggler.active .navbar_container-toggler-icon::after{
+    top:0;
+    transform:rotate(-45deg);
+}
+
+/* ==========================================================
+   NAVIGATION MENU (Mobile State)
+========================================================== */
+
+.navbar_navigation{
+    display:none;
+    width:100%;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+    background-color: #3f3d3d;
+    position: absolute;
+    top: 100%; /* Positions the dropdown perfectly below the header */
+    left: 0;
+    padding: 15px;
+    z-index: 10;
+}
+
+.navbar_navigation.active{
+    display:flex;
+}
+
+.navbar_navigation-menu{
+    width:100%;
+    flex-direction:column;
+    align-items:flex-start;
+    list-style:none;
+    gap:0;
+}
+
+.navbar_navigation-item{
+    width:100%;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.navbar_navigation-link{
+    text-decoration:none;
+    color:#fff;
+    font-size:15px;
+    font-weight:500;
+    transition:.3s;
+    display:block;
+    width:100%;
+    padding:14px 5px;
+}
+
+.navbar_navigation-link:hover,
+.navbar_navigation-link.active{
+    color:var(--bg-button);
+}
+
+/* ==========================================================
+   SEARCH FORM (Mobile State)
+========================================================== */
+
+.navbar_form{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.navbar_form-input{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    outline:none;
+}
+
+.navbar_form-input:focus{
+    border-color:#00bcd4;
+}
+
+.navbar_form-button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:5px;
+    background: var(--bg-button);
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.navbar_form-button:hover{
+    background:var(--bg-button-hover);
+}
+
+/* ===========================
+   BANNER (Mobile State)
+=========================== */
+
+.banner__container {
+    width: 100%;
+    height:280px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+/* Background overlay */
+.banner__background {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Background image */
+.banner__background-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    animation: zoomBanner 15s ease-in-out infinite alternate;
+}
+
+/* Transparent black layer */
+.banner__background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 2;
+}
+
+/* Text container */
+.banner__text {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+    text-align:center;
+    align-items:center;
+    padding:0 30px;
+}
+
+/* Title */
+.banner__text-title {
+    font-size:1.6rem;
+    font-weight: 700;
+    margin-bottom:15px;
+    max-width: 650px;
+    line-height: 1.2;
+}
+
+/* Description */
+.banner__text-txt {
+    font-size:.95rem;
+    line-height:1.6;
+    max-width:500px;
+    color: rgba(255,255,255,.92);
+}
+
+@keyframes zoomBanner{
+    from{ transform: scale(1); }
+    to{ transform: scale(1.08); }
+}
+
+
+/* ==========================================================
+   RESPONSIVE SCALING UP (MIN-WIDTH)
+========================================================== */
+
+/* --- Tablet Breakpoint (481px up to 768px adaptations) --- */
+@media (min-width: 481px) {
+    .navbar_container{
+        padding:15px;
+    }
+    .navbar_container-logo-img{
+        width:100px;
+    }
+    .navbar_navigation-link{
+        font-size:16px;
+    }
+    .navbar_form{
+        flex-direction: row;
+    }
+    .navbar_form-input{
+        flex:1;
+    }
+    .navbar_form-button{
+        width: auto;
+        padding: 10px 18px;
+    }
+    .banner__container{
+        height:350px;
+    }
+    .banner__text-title{
+        font-size:2rem;
+    }
+    .banner__text-txt{
+        font-size:1rem;
+    }
+}
+
+/* --- Large Tablet / Small Desktop Breakpoint (Over 768px) --- */
+@media (min-width: 769px) {
+    .navbar_container{
+        flex-wrap: nowrap;
+    }
+    .navbar_container-toggler{
+        display:none; /* Hide hamburger */
+    }
+    .navbar_navigation{
+        display:flex; /* Force layout open */
+        position: static;
+        width: auto;
+        background: transparent;
+        padding: 0;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex: 1;
+    }
+    .navbar_navigation-menu{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+        gap: 35px;
+    }
+    .navbar_navigation-item{
+        width: auto;
+        border-bottom: none;
+    }
+    .navbar_navigation-link{
+        display: inline;
+        width: auto;
+        padding: 0;
+    }
+    .navbar_form{
+        width: auto;
+    }
+    .navbar_form-input{
+        width: 170px;
+    }
+    .banner__container{
+        height: 420px;
+    }
+    .banner__text{
+        text-align: left;
+        align-items: flex-start;
+        padding: 0 8%;
+    }
+    .banner__text-title{
+        font-size: 2.5rem;
+    }
+    .banner__text-txt{
+        font-size: 1.1rem;
+    }
+}
+
+/* --- Standard Desktop Breakpoint (Over 1024px) --- */
+@media (min-width: 1025px) {
+    .navbar_navigation{
+        gap:25px;
+    }
+    .navbar_navigation-menu{
+        gap:40px;
+    }
+    .navbar_form-input{
+        width:220px;
+    }
+    .banner__container{
+        height: 500px;
+    }
+    .banner__text-title {
+        font-size: 3.2rem;
+        margin-bottom: 20px;
+    }
+    .banner__text-txt {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        max-width: 650px;
+    }
+}

@@ -1,0 +1,220 @@
+/* ==========================
+   ESTILOS GENERALES
+========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+  /* Colors */
+  --bg-button: #b11cb8;
+  --color-title: #890790;
+  --bg-button-hover: #97169e;
+  --accent: #38bdf8;           /* Modern sky blue for links and highlights */
+  --border-light: #334155;     /* Subtle divider line color */
+}
+
+body {
+    background: #f4f4f4;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+}
+
+/* ==========================
+   MENSAJES
+========================== */
+.error {
+    color: #c00000;
+    font-size: 14px;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.msg {
+    margin: 15px auto 0 auto;
+    text-align: center;
+    padding: 12px;
+    background: #1f9d43;
+    color: #fff;
+    border: 1px solid #157a31;
+    border-radius: 4px;
+    width: 90%;
+    max-width: 700px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==========================
+   TÍTULO
+========================== */
+.form-confirm-title {
+    color: var(--bg-button);
+    margin: 20px 15px 10px 15px;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* ==========================
+   FORMULARIO
+========================== */
+.form-confirm {
+    width: 90%;
+    margin: 20px auto;
+    border: 1px solid #d9d9d9;
+    border-left: 5px solid var(--bg-button);
+    padding: 20px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.form-confirm label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 8px;
+}
+
+.form-confirm input[type="text"],
+.form-confirm input[type="submit"] {
+    width: 100%;
+    height: 42px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    border-radius: 4px;
+}
+
+/* Campo de texto */
+.form-confirm input[type="text"] {
+    border: 1px solid #ccc;
+    padding: 0 12px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-confirm input[type="text"]:focus {
+    border-color: var(--color-title);
+    box-shadow: 0 0 4px rgba(155, 10, 10, 0.2);
+}
+
+/* Botón */
+.form-confirm input[type="submit"] {
+    border: 0;
+    background: var(--bg-button);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 5px;
+}
+
+.form-confirm input[type="submit"]:hover {
+    background: var(--bg-button-hover);
+}
+
+.form-confirm input[type="submit"]:active {
+    background: var(--color-title);
+}
+
+/* ==========================
+   TABLETS (>= 480px)
+========================== */
+@media screen and (min-width: 480px) {
+    .msg {
+        width: 85%;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .form-confirm-title {
+        font-size: 24px;
+        margin-top: 30px;
+    }
+
+    .form-confirm {
+        width: 75%;
+        padding: 25px;
+    }
+}
+
+/* ==========================
+   TABLETS GRANDES (>= 768px)
+========================== */
+@media screen and (min-width: 768px) {
+    .msg {
+        width: 70%;
+    }
+
+    .form-confirm-title {
+        font-size: 26px;
+        margin-top: 40px;
+        margin-bottom: 15px;
+    }
+
+    .form-confirm {
+        width: 55%;
+        padding: 30px;
+    }
+
+    .form-confirm label {
+        font-size: 15px;
+    }
+
+    .form-confirm input[type="text"],
+    .form-confirm input[type="submit"] {
+        height: 44px;
+        font-size: 15px;
+    }
+}
+
+/* ==========================
+   DESKTOP (>= 1024px)
+========================== */
+@media screen and (min-width: 1024px) {
+    .msg {
+        width: 60%;
+    }
+
+    .form-confirm-title {
+        font-size: 28px;
+    }
+
+    .form-confirm {
+        width: 40%;
+    }
+}
+
+/* ==========================
+   PANTALLAS GRANDES (>= 1600px)
+========================== */
+@media screen and (min-width: 1600px) {
+    .msg {
+        width: 50%;
+        font-size: 16px;
+    }
+
+    .form-confirm-title {
+        font-size: 34px;
+        margin-top: 50px;
+        margin-bottom: 30px;
+    }
+
+    .form-confirm {
+        width: 28%;
+        padding: 35px;
+    }
+
+    .form-confirm label {
+        font-size: 16px;
+    }
+
+    .form-confirm input[type="text"],
+    .form-confirm input[type="submit"] {
+        height: 48px;
+        font-size: 16px;
+    }
+}

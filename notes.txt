@@ -1,0 +1,70 @@
+Install SDK
+
+- Install certificates
+  * Go to Google cacert.pem (curl.se)
+  * Go to protocols->CA Extract
+  * cacert.pem
+
+- Move the file (cacert.pem) to this direction:
+  * C:\xampp\php\extras
+
+- Go to the configuration file (php.ini) and modify the path for php load the file:
+  * curl.cainfo="C:\xampp\php\extras\cacert.pem" (line 1962)
+
+- Enable curl and openssl
+  * extension=curl
+  * extension=openssl
+
+- Install SDK Mercado Pago
+  * composer require "mercadopago/dx-php"
+
+- Install SDK FrontEnd
+  * Documentation
+  * Checkout Pro
+  * Etapas de integracion
+  * Integracion para sitios web
+  * Agregar SDK al frontend
+
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <title>Mi Integración con Checkout Pro</title>
+  </head>
+  <body>
+
+    <!-- Contenido de tu página -->
+
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+
+    <script>
+      // Tu código JavaScript irá aquí
+    </script>
+
+  </body>
+  </html>
+
+Write when the page is blank (show all the errors) | After <?php:
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
+
+------------------------------------------------------------
+Earrings:
+- Validation email in Logup | Send code | confirmMail.php
+- Validation Logup (password) | A,a,3,&,>=8,p==p2
+- Confirm mail in login
+-* Mercado Pago Docs
+-* After purchase send a ticket to the email
+-* Profile -> Details, Logout
+-* Other way delete products of cart without reload (No form)
+- General styles
+
+------------- Things to solve -------------
+- Cart | The tab cannot be seen
+- Fixed navigation bar
+- Add to Cart | Two times or more | Delete pop-up window
+- Quantity controls | Inside Cart
+- Mercado Pago | Cart $5 + $15 = $20 => Is paying $19
+- Close session | prevent the shopping cart from being cleared upon (al) logout
+- The cart is at 0 when i'm on the login screen | Assuming cart has products
+- The cart is at 0 when i'm on the home screen | Assuming cart has products
