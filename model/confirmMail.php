@@ -15,6 +15,7 @@ class Verify_mail {
     }
 
     public function getVerify() {
+    require 'api.php';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn-confirm'])) {
 
@@ -90,6 +91,7 @@ class Verify_mail {
     // ------------------------
 
     private function sendSuccessMail($email, $name) {
+    require 'api.php';
 
         $mail = new PHPMailer(true);
 
@@ -134,7 +136,7 @@ class Verify_mail {
                     Ahora puedes iniciar sesión y disfrutar de todos los servicios de ESCOLARES.
                 </p>
 
-                <a href='http://localhost/escolares/index.php?login=true'
+                <a href='" . $API_BASE_URL . "/index.php?login=true'
                    style='display:inline-block;
                           padding:12px 20px;
                           background:#2563eb;

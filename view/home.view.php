@@ -56,11 +56,11 @@
             <?php foreach($homeArray as $home): ?>
                 <div class="content__products-cards">
                     <div class="content__products-card">
-                        <a href="?id=<?php echo $home['product_id']; ?>&product='true'">
+                        <a href="?id=<?php echo $home['product_id']; ?>">
                             <img class="content__products-card-img" src="img/<?php echo $home['img']; ?>" alt="<?php echo $home['img']; ?>" width='300'>
                         </a>
                         <div class="content__products-card-body">
-                            <a href="?id=<?php echo $home['product_id']; ?>&product='true'">
+                            <a href="?id=<?php echo $home['product_id']; ?>">
                                 <p class="content__products-card-title"><b><?php echo ucwords($home['productname']); ?></b></p>
                             </a>
                             <p class="content__products-card-txt">$<?php echo $home['price']; ?>.00</p>

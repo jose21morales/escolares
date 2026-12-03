@@ -5,7 +5,7 @@ class Home {
         $conexion = Conectar::conexion();
         $products = [];
 
-        $sql = "SELECT product_id, productname,price,img,quantity,offer FROM products";
+        $sql = "SELECT product_id, productname,price,img,stock,offer FROM products";
         $statements = $conexion->prepare($sql);
         $statements->execute();
 

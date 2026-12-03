@@ -9,6 +9,10 @@ if (isset($_GET['login'])) {
     $active = 'login';
 } elseif (isset($_GET['cart'])) {
     $active = 'cart';
+} elseif (isset($_GET['profile'])) {
+    $active = 'profile';
+} elseif (isset($_GET['purchased'])) {
+    $active = 'purchased';
 } else {
     $active = 'home';
 }
@@ -22,12 +26,16 @@ if (isset($_GET['login'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />  
     
-    <?php if ($_GET['login']) { ?>
+    <?php if ($_GET['login'] ?? '') { ?>
         <title>Inicio de sesión | ESCOLARES</title>
-    <?php } elseif ($_GET['cart']) { ?>
+    <?php } elseif ($_GET['cart'] ?? '') { ?>
         <title>Carrito | ESCOLARES</title>
-    <?php } elseif ($_GET['logup']) { ?>
+    <?php } elseif ($_GET['logup'] ?? '') { ?>
         <title>Registro | ESCOLARES</title>
+    <?php } elseif ($_GET['profile'] ?? '') { ?>
+        <title>Perfil | ESCOLARES</title>
+    <?php } elseif ($_GET['purchased'] ?? '') { ?>
+        <title>Productos comprados | ESCOLARES</title>
     <?php } else { ?>
         <title>Home | ESCOLARES</title>
     <?php } ?>
@@ -39,6 +47,8 @@ if (isset($_GET['login'])) {
     <link rel="stylesheet" href="css/login.css">
     <link rel="stylesheet" href="css/logup.css">
     <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/purchased.css">
     <script src="https://sdk.mercadopago.com/js/v2"></script>
 </head>
 <body>
@@ -58,30 +68,41 @@ if (isset($_GET['login'])) {
                     
                     <?php if (isset($_SESSION['user'])) { ?>
                     
-                        <li class="navbar_navigation-item"><a class="navbar_navigation-link <?php echo ($active === 'login') ? 'active' : ''; ?>" href="model/close_session.php">Cerrar session</a></li>
-                    
+                        <li class="navbar_navigation-item navbar_dropdown">
+                            <button type="button" class="navbar_navigation-link navbar_dropdown-toggle <?php echo ($active === 'profile') ? 'active' : ''; ?>" aria-expanded="false">
+                                Perfil ▾
+                            </button>
+                            <ul class="navbar_dropdown-menu">
+                                <li><a class="navbar_dropdown-link <?php echo ($active === 'profile') ? 'active' : ''; ?>" href="index.php?profile='true'">Detalles</a></li>
+                                <li><a class="navbar_dropdown-link" href="model/close_session.php">Cerrar sesión</a></li>
+                            </ul>
+                        </li>                    
                     <?php } else { ?>
 
                         <li class="navbar_navigation-item"><a class="navbar_navigation-link <?php echo ($active === 'login') ? 'active' : ''; ?>" href="index.php?login='true'">Login</a></li>
 
                     <?php } ?>
 
-                    <li class="navbar_navigation-item">
                     <?php if (!isset($_SESSION['user'])) { ?>
+                    <li class="navbar_navigation-item">
                         <a class="navbar_navigation-link <?php echo ($active === 'cart') ? 'active' : ''; ?>" href="?login='true'">Carrito (
                             <?php echo (empty($_SESSION['CART'])) ? 0 : count($_SESSION['CART']);
                             ?>
                         )
                         </a>
+                    </li>
+
                     <?php } else { ?>
-                        <a class="navbar_navigation-link <?php echo ($active === 'cart') ? 'active' : ''; ?>" href="?cart='true'">Carrito(
+                    <li class="navbar_navigation-item">
+                        <a class="navbar_navigation-link <?php echo ($active === 'cart') ? 'active' : ''; ?>" href="?cart='true'">Carrito (
                             <?php echo (empty($_SESSION['CART'])) ? 0 : count($_SESSION['CART']);
                             ?>
                         )
                         </a>
+                    </li>
+
                     <?php } ?>
 
-                    </li>
                 </ul>
                 <form class="navbar_form" action="index.php" method="POST">
                     <input class="navbar_form-input" type="text" name="search" placeholder="Buscar..." value="<?php echo $search; ?>">

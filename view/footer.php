@@ -20,12 +20,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const toggler = document.querySelector(".navbar_container-toggler");
     const navigation = document.querySelector(".navbar_navigation");
+    const dropdown = document.querySelector(".navbar_dropdown");
+    const dropdownToggle = document.querySelector(".navbar_dropdown-toggle");
 
     toggler.addEventListener("click", () => {
         navigation.classList.toggle("active");
     });
 
+    if (dropdown && dropdownToggle) {
+        dropdownToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = dropdown.classList.toggle("open");
+            dropdownToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove("open");
+                dropdownToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
 });
+
+
 </script>
 </body>
 </html>

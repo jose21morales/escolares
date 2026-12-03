@@ -47,16 +47,40 @@ Write when the page is blank (show all the errors) | After <?php:
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
+---------------- GIT ----------------
+- Install Git
+sudo apt update
+sudo apt install git
+git --version
+git config --global user.name "jose"
+git config --global user.email "jose20.jmmorales@gmail.com"
 
+- Initialize and Commit Your Local Project
+/opt/lampp/htdocs/escolares
+git init
+git add .
+git commit -m "Initial commit"
+
+- Link and Push to GitHub
+git branch -M main
+git remote add origin https://github.com/jose21morales/escolares.git
+git push -u origin main (Open browser to Sign in)
+
+------------------------- Mercado pago Payment URL -------------------------
+
+https://example.com/success.php?collection_id=191326842256&collection_status=approved&payment_id=191326842256&status=approved&external_reference=CDP001&payment_type=debit_card&merchant_order_id=46408873962&preference_id=256211803-efb299d8-60ce-4d39-aeaa-c97b35c158ed&site_id=MLM&processing_mode=aggregator&merchant_account_id=null
 ------------------------------------------------------------
 Earrings:
 - Validation email in Logup | Send code | confirmMail.php
 - Validation Logup (password) | A,a,3,&,>=8,p==p2
 - Confirm mail in login
--* Mercado Pago Docs
--* After purchase send a ticket to the email
--* Profile -> Details, Logout
+- After purchase send a ticket to the email
+- Profile -> Details, Logout
 -* Other way delete products of cart without reload (No form)
+-* Mercado Pago Docs
+-** After purchase... delete cart and show products buyed
+-** Should login before add a product to the cart
+-* Edit user details
 - General styles
 
 ------------- Things to solve -------------
@@ -68,3 +92,4 @@ Earrings:
 - Close session | prevent the shopping cart from being cleared upon (al) logout
 - The cart is at 0 when i'm on the login screen | Assuming cart has products
 - The cart is at 0 when i'm on the home screen | Assuming cart has products
+-* Cart tab is blank when the cart is in 0
