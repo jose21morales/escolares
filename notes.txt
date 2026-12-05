@@ -70,7 +70,7 @@ git push -u origin main (Open browser to Sign in)
 
 https://example.com/success.php?collection_id=191326842256&collection_status=approved&payment_id=191326842256&status=approved&external_reference=CDP001&payment_type=debit_card&merchant_order_id=46408873962&preference_id=256211803-efb299d8-60ce-4d39-aeaa-c97b35c158ed&site_id=MLM&processing_mode=aggregator&merchant_account_id=null
 ------------------------------------------------------------
-Earrings:
+Implementations:
 - Validation email in Logup | Send code | confirmMail.php
 - Validation Logup (password) | A,a,3,&,>=8,p==p2
 - Confirm mail in login
@@ -80,10 +80,11 @@ Earrings:
 -* Mercado Pago Docs
 -** After purchase... delete cart and show products buyed
 -** Should login before add a product to the cart
+-** Reference number | cart.model.php
 -* Edit user details
 - General styles
 
-------------- Things to solve -------------
+------------- Bugs -------------
 - Cart | The tab cannot be seen
 - Fixed navigation bar
 - Add to Cart | Two times or more | Delete pop-up window

@@ -91,7 +91,20 @@ if (!empty($cartItems) && empty($_SESSION[$orderGuardKey])) {
     }
 }
 
+# ---------- INSERT PURCHASED PRODUCTS IN THE DB ----------
+
+require_once('model/conexion.php');
+require('model/order.model.php');
+$conn = Conectar::conexion();
+
+$rawPaymentId = (string)($_GET['payment_id'] ?? $_GET['collection_id'] ?? '');
+$rawReference = (string)($_GET['external_reference'] ?? '');
+
+saveOrderToDB($conn,$customerEmail,$cartItems,$rawPaymentId,$rawReference);
+# ---------------------------------------------------------
+# DELETE ELEMENTS FROM THE CART. AVOID THE USER BUYED TWICE
 unset($_SESSION['CART']);
+
 ?>
 <!DOCTYPE html>
 <html lang="es">
