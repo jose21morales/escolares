@@ -78,7 +78,7 @@ Implementations:
 - Profile -> Details, Logout
 -* Other way delete products of cart without reload (No form)
 -* Mercado Pago Docs
--** After purchase... delete cart and show products buyed
+- After purchase... delete cart and show products buyed
 -** Should login before add a product to the cart
 -** Reference number | cart.model.php
 -* Edit user details

@@ -102,6 +102,9 @@ $rawReference = (string)($_GET['external_reference'] ?? '');
 
 saveOrderToDB($conn,$customerEmail,$cartItems,$rawPaymentId,$rawReference);
 # ---------------------------------------------------------
+
+
+
 # DELETE ELEMENTS FROM THE CART. AVOID THE USER BUYED TWICE
 unset($_SESSION['CART']);
 

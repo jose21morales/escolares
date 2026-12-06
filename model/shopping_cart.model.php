@@ -1,4 +1,5 @@
 <?php
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -13,15 +14,17 @@ $conexion = Conectar::conexion();
 function syncDatabaseCart($conexion) {
     if (isset($_SESSION['user'])) {
         $user = $_SESSION['user'];
+        $clientId = $_SESSION['client_id'];
+
         try {
             // Clear old DB cart records for this user and rewrite current session state
             $delStmt = $conexion->prepare("DELETE FROM cart WHERE client_id = ?");
-            $delStmt->execute([$user]);
+            $delStmt->execute([$clientId]);
     
             if (!empty($_SESSION['CART'])) {
                 $insStmt = $conexion->prepare("INSERT INTO cart (client_id, product_id, productname, img, quantity, price, total) VALUES (?, ?, ?, ?, ?, ?, ?)");
                 foreach ($_SESSION['CART'] as $product) {
-                    $insStmt->execute([$user, $product['ID'], $product['NAME'], $product['IMG'], $product['QUANTITY'], $product['PRICE'], $product['TOTAL']]);
+                    $insStmt->execute([$clientId, $product['ID'], $product['NAME'], $product['IMG'], $product['QUANTITY'], $product['PRICE'], $product['TOTAL']]);
                 }
             }
 

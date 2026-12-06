@@ -89,6 +89,11 @@ function saveOrderToDB(
             ]);
         }
 
+        # DELETE CART AFTER TO BUY
+        $clientId = $_SESSION['client_id'];
+        $deleteCartStmt = $pdo->prepare("DELETE FROM cart WHERE client_id = :client_id");
+        $deleteCartStmt->execute([':client_id' => $clientId]);
+
         $pdo->commit();
         #echo "<pre>DEBUG SUCCESS: Inserted orderId=" . $orderId . "</pre>";
         return $orderId;

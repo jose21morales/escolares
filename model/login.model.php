@@ -19,7 +19,7 @@ class Login {
 			if (empty($login) || empty($password)) {
 				$this->errors['empty_login'] = 'Rellene todos los campos';
 			} else {
-				$sql = "SELECT name, email, password, verify_mail FROM clients WHERE email = :login";
+				$sql = "SELECT client_id, name, email, password, verify_mail FROM clients WHERE email = :login";
 				$statements = $conexion->prepare($sql);
 				$statements->bindValue(":login",$login);
 				$statements->execute();
@@ -35,6 +35,8 @@ class Login {
 						session_start();
 						$_SESSION['user'] = $login;
 						$_SESSION['name'] = $row_login['name'];
+						$_SESSION['client_id'] = $row_login['client_id'];
+						
 						header('Location: index.php');
 					} else {
                     	header("Location: model/confirmMail.php");
