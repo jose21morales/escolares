@@ -76,13 +76,12 @@ Implementations:
 - Confirm mail in login
 - After purchase send a ticket to the email
 - Profile -> Details, Logout
--* Other way delete products of cart without reload (No form)
--* Mercado Pago Docs
 - After purchase... delete cart and show products buyed
--** Should login before add a product to the cart
--** Reference number | cart.model.php
--* Edit user details
+- Should login before add a product to the cart
+- Reference number | cart.model.php
 - General styles
+-* Other way delete products of cart without reload (No form)
+-* Edit user details
 
 ------------- Bugs -------------
 - Cart | The tab cannot be seen

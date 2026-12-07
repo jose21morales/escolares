@@ -10,6 +10,9 @@ MercadoPagoConfig::setAccessToken("APP_USR-5114975547528866-041123-9736b416269c6
 
 $client = new PreferenceClient();
 
+date_default_timezone_set('America/Mexico_City');
+$externalReference = 'ORD-' . date('YmdHis') . '-' . random_int(1000, 9999);
+
 if(!empty($_SESSION['CART'])) {
     $preference = $client->create([
         "items" => [
@@ -29,7 +32,7 @@ if(!empty($_SESSION['CART'])) {
     
         "auto_return" => "approved",
         "statement_descriptor" => "ESCOLARES",
-        "external_reference" => "CDP001"
+        "external_reference" => $externalReference
     ]);
 }
 

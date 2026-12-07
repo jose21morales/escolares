@@ -77,6 +77,10 @@ if (isset($_POST['btnAdd'])) {
                 $mensaje .= 'Upss... TOTAL incorrecto '.$TOTAL.'<br>';
             }
         if (!isset($_SESSION['CART'])) {
+            if (!$_SESSION['user']) {
+                header('Location: index.php?login=true');
+                return;
+            }
             $product = [
                 'ID'=>$ID,
                 'NAME'=>$NAME,
@@ -88,6 +92,10 @@ if (isset($_POST['btnAdd'])) {
             $_SESSION['CART'][0] = $product;
             $mensaje = "Producto agregado al carrito";
         } else {
+                if (!$_SESSION['user']) {
+                    header('Location: index.php?login=true');
+                    return;
+                }
             $idProductos = array_column($_SESSION['CART'],"ID");
             if (in_array($ID,$idProductos)) {
                 // 1. Find the exact position (index) of the existing product in the cart
@@ -101,6 +109,11 @@ if (isset($_POST['btnAdd'])) {
                 
                 $mensaje = "Cantidad actualizada en el carrito";
             } else {
+                if (!$_SESSION['user']) {
+                    header('Location: index.php?login=true');
+                    return;
+                }
+
                 $numberProduct = count($_SESSION['CART']);
                 $product = [
                     'ID'=>$ID,
