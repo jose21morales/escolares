@@ -80,8 +80,14 @@ Implementations:
 - Should login before add a product to the cart
 - Reference number | cart.model.php
 - General styles
--* Other way delete products of cart without reload (No form)
--* Edit user details
+-* cPanel -> escolares.com/admin
+-* Scan QR Code -> Go to Web Page
+  + In the web Download the Mobile App
+-* Purchase Ticket PDF
+-* Upload file to hosting
+
+-*- Other way delete products of cart without reload (No form)
+-*- Edit user details
 
 ------------- Bugs -------------
 - Cart | The tab cannot be seen
@@ -93,3 +99,9 @@ Implementations:
 - The cart is at 0 when i'm on the login screen | Assuming cart has products
 - The cart is at 0 when i'm on the home screen | Assuming cart has products
 -* Cart tab is blank when the cart is in 0
+
+------------ Hosting Configuration ------------
+
+Encrypt files:
+sudo apt update && sudo apt install zip unzip
+zip -r -e archive-name.zip folder-name

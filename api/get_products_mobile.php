@@ -14,7 +14,7 @@ $conn = Conectar::conexion();
 
 try {
     // SQL query to fetch products
-    $query = "SELECT product_id, productname,price,img,quantity,offer FROM products";
+    $query = "SELECT product_id, productname,price,img,stock,offer FROM products";
     $stmt = $conn->prepare($query);
     $stmt->execute();
 
