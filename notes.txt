@@ -80,11 +80,16 @@ Implementations:
 - Should login before add a product to the cart
 - Reference number | cart.model.php
 - General styles
+- Upload files to hosting
 -* cPanel -> escolares.com/admin
 -* Scan QR Code -> Go to Web Page
   + In the web Download the Mobile App
 -* Purchase Ticket PDF
--* Upload file to hosting
+-* Ask to ChatGTP for vulnerabilities of my web
+-* Change banner background
+-* Logup form | Numbers only
+-* Nosotros tab | QR Code | Location
+-* Ask for an Address when making a purchase | Check the address | Verify delivery area
 
 -*- Other way delete products of cart without reload (No form)
 -*- Edit user details
